@@ -276,7 +276,7 @@ Checked the GitHub repository after pushing.
 
 **Your Answer:** *(5-7 sentences)*
 
-[Write your answer here.]
+[I learned that race conditions happen when multiple threads access shared data at the same time. A read-modify-write operation can cause wrong results without protection. A critical section is the part of the code that accesses shared data. ReentrantLock provides mutual exclusion and allows only one thread to access the protected data at a time. The try-finally block makes sure the lock is always released. I also learned that a counting semaphore helps CPUs wait until a process is available instead of checking the queue again and again. I was surprised that the starter program had race conditions and could give incorrect results.]
 
 ## Question 2: What was the most challenging part of this assignment?
 
@@ -284,7 +284,7 @@ Checked the GitHub repository after pushing.
 
 **Your Answer:** *(5-7 sentences)*
 
-[Write your answer here.]
+[The most challenging part was implementing the semaphore shutdown. It was difficult to make sure that all CPUs stop when all processes finish. Some CPUs may be waiting for a process in the ready queue. I needed to find a way to wake up these CPUs so they could stop correctly. I solved this by using shutdown signals with the semaphore. After testing the program, I understood how to manage threads more safely.]
 
 ## Question 3: How did you overcome the challenges you faced?
 
@@ -292,7 +292,7 @@ Checked the GitHub repository after pushing.
 
 **Your Answer:** *(5-7 sentences)*
 
-[Write your answer here.]
+[I overcame the challenges by working step by step. First, I read the assignment instructions and reviewed the code carefully. I tested the program after each small change to find errors early. I also used System.out.println to understand what was happening in the program. When I faced problems, I asked for help and checked the code again. Finally, I ran the program many times to make sure all verification checks passed.]
 
 ## Question 4: Where can synchronization concepts be applied in real-world applications?
 
@@ -300,7 +300,7 @@ Checked the GitHub repository after pushing.
 
 **Your Answer:** *(5-7 sentences)*
 
-[Write your answer here.]
+[Synchronization is used in many real-world applications. For example, banks use it to protect money transfers and prevent incorrect account balances. Ticket booking systems use locks to prevent two people from booking the same seat. Websites use synchronization to protect shared data when many users access it at the same time. Print queues use similar concepts to organize printing jobs. Databases also use locks to protect data from incorrect updates. These examples are similar to my assignment because they use locks and semaphores to manage shared resources safely.]
 
 ### Optional: What would you like to learn more about?
 
