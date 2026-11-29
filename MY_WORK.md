@@ -32,10 +32,10 @@
 
 | Field | Your Answer |
 |-------|-------------|
-| **Full Name** | [Write your full name here] |
-| **Student ID** | [Write your student ID here] |
-| **University Email** | [yourid]@std.psau.edu.sa |
-| **GitHub Username** | [your-github-username] |
+| **Full Name** | [ABDUALRAHMAN ALZAEEM] |
+| **Student ID** |[446052674] |
+| **University Email** | [446052674@std.psau.edu.sa] |
+| **GitHub Username** |[alzaeem-com]|
 | **Repository Link** | [Paste your repository link here] |
  
 ---
