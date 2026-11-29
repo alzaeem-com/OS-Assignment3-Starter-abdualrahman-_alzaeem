@@ -175,6 +175,7 @@ class ReadyQueue {
     } finally {
         queueLock.unlock();
     }
+        }
 }
 
 // Class representing a process (same as Assignment 1) - executes ONE time quantum per thread start
