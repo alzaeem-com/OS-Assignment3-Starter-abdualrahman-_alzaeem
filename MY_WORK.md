@@ -132,81 +132,117 @@
 
 ## Your Development Log
 
-### Entry 1 - [Date and Time]
-**What I did**:
+Entry 1 - November 29, 2026 (1:00 PM)
 
-**Details**:
+What I did:
+Implemented the Ready Queue Lock.
 
-**Challenges**:
+Details:
+Used ReentrantLock to protect shared ready queue operations.
 
-**Solution**:
+Challenges:
+Managing locks correctly and avoiding race conditions.
 
-**Time spent**:
+Solution:
+Used try-finally to ensure locks are always released.
 
----
-
-### Entry 2 - [Date and Time]
-**What I did**:
-
-**Details**:
-
-**Challenges**:
-
-**Solution**:
-
-**Time spent**:
+Time spent:
+about 45 minutes.
 
 ---
 
-### Entry 3 - [Date and Time]
-**What I did**:
+### Entry 2 - November 29, 2026 (1:45 PM – 2:30 PM)
 
-**Details**:
+**What I did:**  
+Implemented Statistics Locks.
 
-**Challenges**:
+**Details:**  
+Protected the three shared statistics counters using separate ReentrantLocks.
 
-**Solution**:
+**Challenges:**  
+Choosing the correct locking approach.
 
-**Time spent**:
+**Solution:**  
+Used a separate lock for each counter to reduce lock contention.
 
----
-
-### Entry 4 - [Date and Time]
-**What I did**:
-
-**Details**:
-
-**Challenges**:
-
-**Solution**:
-
-**Time spent**:
+**Time spent:**  
+about 40 minutes.
 
 ---
 
-### Entry 5 - [Date and Time]
-**What I did**:
+### Entry 3 - November 29, 2026 (2:30 PM – 3:15 PM)
 
-**Details**:
+**What I did:**  
+Implemented the Counting Semaphore.
 
-**Challenges**:
+**Details:**  
+Replaced the busy-waiting loop with a Semaphore to manage CPU waiting.
 
-**Solution**:
+**Challenges:**  
+Making sure all CPU threads terminate correctly.
 
-**Time spent**:
+**Solution:**  
+Added shutdown signals to wake up waiting CPUs when all processes finish.
+
+**Time spent:**  
+about 50 minutes.
 
 ---
 
-### Entry 6 - [Optional - Date and Time]
-**What I did**:
+### Entry 4 - November 29, 2026 (3:15 PM – 3:45 PM)
 
-**Details**:
+**What I did:**  
+Tested the completed implementation.
 
-**Challenges**:
+**Details:**  
+Ran the program multiple times and checked the built-in verification results.
 
-**Solution**:
+**Challenges:**  
+Ensuring all verification checks passed consistently.
 
-**Time spent**:
+**Solution:**  
+Fixed issues and repeated the tests until all checks passed.
+
+**Time spent:**  
+30 minutes.
+
+---
+
+### Entry 5 - November 29, 2026 (3:45 PM – 4:15 PM)
+
+**What I did:**  
+Reviewed the final code.
+
+**Details:**  
+Checked the implemented features and code organization.
+
+**Challenges:**  
+Making sure all changes were correct.
+
+**Solution:**  
+Reviewed the code and confirmed the implementation.
+
+**Time spent:**  
+30 minutes.
+
+---
+
+### Entry 6 - November 29, 2026 (4:15 PM – 4:45 PM)
+
+**What I did:**  
+Committed and pushed the final changes to GitHub.
+
+**Details:**  
+Saved the completed work using Git commits and uploaded the latest version.
+
+**Challenges:**  
+Making sure all changes were uploaded correctly.
+
+**Solution:**  
+Checked the GitHub repository after pushing.
+
+**Time spent:**  
+30 minutes.
 
 ---
 
