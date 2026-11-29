@@ -125,6 +125,7 @@ public static long getTotalServiceTime() {
     } finally {
         serviceTimeLock.unlock();
     }
+    }
 }
 
 // ⚠️ THE READY QUEUE: shared by ALL the CPU threads ⚠️
