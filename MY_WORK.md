@@ -334,11 +334,11 @@ Checked the GitHub repository after pushing.
 
 **Your Answer:** *(3-5 sentences)*
 
-[Write your answer here.]
+[The original program had a race condition in the shared contextSwitchCount variable. For example, CPU-1 reads the value 12, then CPU-2 also reads 12. After RaceWindow.pause(), CPU-1 writes 13, and CPU-2 also writes 13. One update is lost, so the observed value is lower than the expected value. This can also happen on real computers because threads may run at the same time, and it is difficult to detect because the problem does not happen in every run.]
 
 Verification block of the **original starter**:
 ```
-[Paste the verification block (or the exception/watchdog message) of the starter here]
+[Processes:       17                                                                  ║ ║  Time Quantum:    2000ms (nominal, simulated 5x faster)                               ║ ║  CPUs:            2                                                                   ║ ║  Student ID:      446052674]
 ```
 
 Verification block of **my final version**:
@@ -357,12 +357,17 @@ Verification block of **my final version**:
 
 **Your Answer:** *(3-5 sentences)*
 
-[Write your answer here.]
+[I protected the ready queue methods `add()`, `poll()`, `processOf()`, and `snapshot()` using a separate `queueLock`. I used three separate locks, one for each statistics variable: `contextSwitchCount`, `completedProcessCount`, and `totalServiceTime`. This allows different statistics to be updated at the same time, reducing lock contention, but it requires managing more locks. The locks provide mutual exclusion by allowing only one thread to access each protected critical section at a time. Separate locks also prevent long queue operations from blocking statistics updates; however, the default `ReentrantLock` is not fair, so a thread may wait longer than others, and bounded waiting is not guaranteed.]
 
 | Critical section (variable / method) | Lock used | Why it needs protection |
 |---|---|---|
-| [e.g., `ReadyQueue.poll()`] | [lock name] | [reason] |
-| [...] | [...] | [...] |
+| `ReadyQueue.add()` | `queueLock` | Protects adding processes to the shared queue. |
+| `ReadyQueue.poll()` | `queueLock` | Prevents multiple CPUs from removing the same process. |
+| `ReadyQueue.processOf()` | `queueLock` | Protects access to the shared process map. |
+| `ReadyQueue.snapshot()` | `queueLock` | Prevents reading the queue while another thread modifies it. |
+| `contextSwitchCount` – `incrementContextSwitch()` and `getContextSwitchCount()` | `contextSwitchLock` | Prevents lost updates and protects reading the counter. |
+| `completedProcessCount` – `incrementCompletedProcess()` and `getCompletedProcessCount()` | `completedProcessLock` | Prevents lost updates and protects reading the counter. |
+| `totalServiceTime` – `addServiceTime()` and `getTotalServiceTime()` | `serviceTimeLock` | Prevents lost updates and protects reading the total service time. |
 
 ## Question 3: Busy Waiting vs Semaphore
 
@@ -372,7 +377,7 @@ Verification block of **my final version**:
 
 **Your Answer:** *(3-5 sentences)*
 
-[Write your answer here.]
+[In the starter version, CPUs repeatedly checked the ready queue when it was empty, which caused busy waiting and wasted CPU time. The `Busy-waiting polls` value was **[insert the number from your starter run]**. In my solution, the semaphore starts at `0` because the ready queue is initially empty, and its value increases with each added process; after the initial `numProcesses` additions, its value is `numProcesses`. The semaphore represents the number of available processes, so CPUs block in `acquire()` instead of repeatedly checking the queue. The last CPU calls `release(totalCPUs)` to wake up waiting CPUs so they can detect that all processes are finished and terminate; without it, some CPUs could remain blocked forever.]
 
 ## Question 4: Classical Problems and Deadlock
 
@@ -383,24 +388,28 @@ Verification block of **my final version**:
 **Your Answer:** *(3-5 sentences)*
 
 **Classical problem and roles**:
-[Name the problem; who is the producer, who is the consumer?]
+[The classical problem is the **Producer–Consumer Problem**. Processes being added or re-enqueued act as **producers**, while CPUs act as **consumers** when they take processes from the ready queue.]
 
 **Semaphores for a bounded queue (name and initial value)**:
-[Name the three semaphores and their initial values.]
+[- `empty = K`: Number of empty slots in the queue.
+- `full = 0`: Number of processes initially in the queue.
+- `mutex = 1`: Ensures mutual exclusion when accessing the queue.]
 
 **Deadlock scenario and prevention**:
-[Describe the scenario and the necessary condition you would break.]
+[Deadlock can happen if a producer acquires the `mutex` before waiting for an empty slot. If the queue is full, the producer waits while holding the mutex, preventing the consumer from accessing the queue to remove a process and free a slot. To prevent this, we break the **Hold and Wait** condition by waiting on `empty` before acquiring the `mutex`..]
 
 ## Summary
 
 **Key concepts I understood through these questions:**
-1.
-2.
-3.
+
+1. How locks provide mutual exclusion and protect shared data from race conditions.
+2. How semaphores prevent busy waiting and help manage access to shared resources.
+3. How the Producer–Consumer problem works and how incorrect lock ordering can cause deadlock.
 
 **Concepts I need to study more:**
-1.
-2.
+
+1. The four necessary conditions for deadlock and how to prevent them.
+2. Semaphore operations (`wait()` and `signal()`) and how to use them correctly in different synchronization problems.
 
 ---
 
