@@ -36,13 +36,13 @@
 | **Student ID** |[446052674] |
 | **University Email** | [446052674@std.psau.edu.sa] |
 | **GitHub Username** |[alzaeem-com]|
-| **Repository Link** | [https://drive.google.com/drive/folders/1Wg0T5FTfjPlcRuJi1IrRJgPFHfbllOpT] |
+| **Repository Link** | [https://github.com/alzaeem-com/OS-Assignment3-Starter-abdualrahman-_alzaeem/tree/main] |
  
 ---
 
 ## 🎥 Video Link
 
-**Video Link**: [https://github.com/alzaeem-com/OS-Assignment3-Starter-abdualrahman-_alzaeem/tree/main]
+**Video Link**: [https://drive.google.com/drive/folders/1Wg0T5FTfjPlcRuJi1IrRJgPFHfbllOpT]
 
 > ⚠️ **WARNING:** The video must be **publicly accessible** ("Anyone with the link can view") on **Google Drive**, **YouTube (Unlisted or Public)** or any other cloud file-sharing system. A private, restricted or broken link counts as a **missing video (-1 mark)**.
 >
